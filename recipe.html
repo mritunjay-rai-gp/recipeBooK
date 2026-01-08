@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecipeBook</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('https://i.pinimg.com/736x/a2/40/c8/a240c8b5da496d56cb5e8b13dc7031c8.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #fff9f0;
+    }
+
+    .header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 50px;
+      border-radius: 10px;
+    }
+
+    .logo span {
+      font-size: 28px;
+      font-weight: bold;
+      color: #fdf6e3;
+      letter-spacing: 2px;
+    }
+
+    .search-bar {
+      position: relative;
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 105%;
+      left: 0;
+      right: 0;
+      background: white;
+      color: black;
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .suggestions div {
+      padding: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+
+    .suggestions div:hover {
+      background: #f2f2f2;
+    }
+
+    .suggestions mark {
+      background-color: yellow;
+      font-weight: bold;
+      padding: 0;
+    }
+
+    .recipes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 50px 20px;
+    }
+
+    .recipe-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      width: 260px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .recipe-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .recipe-card p {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffe5ba;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .recipe-card button {
+      background-color: #e76f51;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .recipe-card button:hover {
+      background-color: #d64b2a;
+    }
+
+    .no-results {
+      color: #fff0e6;
+      font-size: 22px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .search-bar {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .recipes {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <img src="https://i.pinimg.com/736x/1a/9a/5e/1a9a5efce12e34586730df36dfdedc82.jpg" alt="RecipeBook Logo">
+      <span>RECIPEBOOK</span>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search your recipe...">
+      <div class="suggestions" id="suggestionBox"></div>
+    </div>
+  </div>
+
+  <section class="recipes" id="recipeSection">
+    <!-- Recipe cards go here -->
+      <div class="recipe-card">
+      <img src="https://i.pinimg.com/736x/47/69/4a/47694a5f9be52e02c98d2b225de248aa.jpg" alt="Shahi Paneer">
+      <p>Shahi Paneer</p>
+      <button onclick="location.href='shahi paneer.html'">Let's Make</button>
+    </div>
+
+    <div class="recipe-card">
+      <img src="https://i.pinimg.com/736x/d7/aa/d0/d7aad0e32dac052119fa196aed400f1a.jpg" alt="Masala Mushroom">
+      <p>Masala Mushroom</p>
+      <button onclick="location.href='masala mushroom.html'">Let's Make</button>
+    </div>
+
+    <div class="recipe-card">
+      <img src="https://i.pinimg.com/736x/f4/b7/8a/f4b78a28f797ce7211b98c00c06b9f1e.jpg" alt="Kaju Masala">
+      <p>Kaju Masala</p>
+      <button onclick="location.href='kaju masala.html'">Let's Make</button>
+    </div>
+
+    <div class="recipe-card">
+      <img src="https://i.pinimg.com/736x/c1/e5/8d/c1e58dc5b850ed2a576a325de6339719.jpg" alt="Palak Paneer">
+      <p>Palak Paneer</p>
+      <button onclick="location.href='palakpaneer.html'">Let's Make</button>
+    </div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/2e/27/fd/2e27fdb22a6bf2a30f256800195c8272.jpg" alt="Aloo Gobi">
+  <p>Aloo Gobi</p>
+  <button onclick="location.href='aloogobi.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/8a/1b/75/8a1b75cc8e80d6b5b983cecbd1264260.jpg" alt="Baingan Bharta">
+  <p>Baingan Bharta</p>
+  <button onclick="location.href='baiganbharta.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/b6/d9/1a/b6d91ab32bdde9e1c4553ad41ea298e4.jpg" alt="Bhindi Masala">
+  <p>Bhindi Masala</p>
+  <button onclick="location.href='bhindimasala.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/0a/21/16/0a21164455a8705d5ae0c6036881d287.jpg" alt="Chana Masala">
+  <p>Chana Masala</p>
+  <button onclick="location.href='chanaMasala.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/37/10/9a/37109a6f0022521869269e59e61f6ac3.jpg" alt="Rajma Masala">
+  <p>Rajma Masala</p>
+  <button onclick="location.href='rajmamasala.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/01/10/7a/01107a4cb0b2d142f4d100e80f919c22.jpg" alt="Dum Aloo">
+  <p>Dum Aloo</p>
+  <button onclick="location.href='dumaloo.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/3e/59/39/3e59398cbd1555b64cd67691c0bf6624.jpg" alt="Mix Veg">
+  <p>Mix Veg</p>
+  <button onclick="location.href='mixvegcurry.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/e0/7e/2b/e07e2be620eece9129662e14b564f04c.jpg" alt="Kadai Paneer">
+  <p>Kadai Paneer</p>
+  <button onclick="location.href='kadaipaneer.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/7b/42/04/7b4204f8ccea58a2d0693fa9a0a1aedb.jpg" alt="Navratan Korma">
+  <p>Navratan Korma</p>
+  <button onclick="location.href='navratankorma.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/fa/0d/77/fa0d772743a5da0cc80a2adaaaad5a92.jpg" alt="Matar Paneer">
+  <p>Matar Paneer</p>
+  <button onclick="location.href='matarpaneer.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/cb/da/69/cbda696e5354f31c28cd7aac17517696.jpg" alt="Malai Kofta">
+  <p>Malai Kofta</p>
+  <button onclick="location.href='malaikofta.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/1e/f6/32/1ef632a64c8749690fa734b780c0e0c8.jpg" alt="Thai Green Curry">
+  <p>Thai Green Curry</p>
+  <button onclick="location.href='thaigreen.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/72/91/92/72919227ce3fe33443b87b7e2ba9a153.jpg" alt="Japanese Veg Curry">
+  <p>Japanese Veg Curry</p>
+  <button onclick="location.href='japanesevegetable.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/a2/cb/b1/a2cbb1aa89cd3c48ec1619879b021bc7.jpg" alt="Malaysian Laksa">
+  <p>Veg Laksa</p>
+  <button onclick="location.href='laksa.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/26/2f/9b/262f9b4d1db5927b790463ce1ea64707.jpg" alt="Aloo Tama Curry">
+  <p>Aloo Tama Curry</p>
+  <button onclick="location.href='nepalitama.html'">Let's Make</button>
+</div>
+
+<div class="recipe-card">
+  <img src="https://i.pinimg.com/736x/1d/d8/02/1dd802ea4071648e6af2365c9640c80c.jpg" alt="Misir Wot">
+  <p>Misir Wot</p>
+  <button onclick="location.href='ethiopian.html'">Let's Make</button>
+</div>
+  </section>
+
+  <p id="noResults" class="no-results" style="display: none;">No recipes found.</p>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const suggestionBox = document.getElementById('suggestionBox');
+    const cards = document.querySelectorAll('.recipe-card');
+    const noResults = document.getElementById('noResults');
+
+    const recipeData = Array.from(cards).map(card => ({
+      name: card.querySelector('p').innerText.trim(),
+      element: card
+    }));
+
+    input.addEventListener('input', () => {
+      const query = input.value.toLowerCase();
+      suggestionBox.innerHTML = '';
+      let found = false;
+
+      recipeData.forEach(recipe => {
+        if (recipe.name.toLowerCase().includes(query)) {
+          recipe.element.style.display = 'block';
+          found = true;
+        } else {
+          recipe.element.style.display = 'none';
+        }
+      });
+
+      noResults.style.display = found ? 'none' : 'block';
+
+      if (query.length === 0) {
+        suggestionBox.style.display = 'none';
+        return;
+      }
+
+      const matches = recipeData.filter(recipe =>
+        recipe.name.toLowerCase().includes(query)
+      );
+
+      if (matches.length > 0) {
+        matches.forEach(match => {
+          const regex = new RegExp(`(${query})`, 'gi');
+          const highlighted = match.name.replace(regex, `<mark>$1</mark>`);
+          const div = document.createElement('div');
+          div.innerHTML = highlighted;
+          div.addEventListener('click', () => {
+            input.value = match.name;
+            suggestionBox.style.display = 'none';
+          });
+          suggestionBox.appendChild(div);
+        });
+        suggestionBox.style.display = 'block';
+      } else {
+        suggestionBox.style.display = 'none';
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-bar')) {
+        suggestionBox.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
+
+
